@@ -1,7 +1,7 @@
-import { MobileAppBar } from '../section/MobileAppBar';
+
 import Title from '../components/Title';
 import React, { useContext, useEffect, useState } from 'react';
-import NavBar from '../section/NavBar';
+
 import { isDesktop, isMobile } from 'react-device-detect';
 import { CartProductCard } from '../components/ProductCard';
 import Button from '../components/Buttons';
@@ -31,7 +31,7 @@ const Cart = () => {
 
   return (
     <>
-      {isMobile ? <MobileAppBar appbarTitle="Cart" /> : <NavBar />}
+
 
       <div className="lg:pt-5">
         {isDesktop && (

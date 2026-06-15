@@ -7,54 +7,53 @@ export const ProductCard = ({ id, title, description, price, images, isLatest = 
     const rupees = "₹";
 
     return (
-        <NavLink to={`/product/${id}`} className="group block">
-            <div className="relative w-full max-w-sm overflow-hidden rounded-2xl bg-white transition-all duration-300 hover:shadow-xl border border-gray-100">
+        <NavLink to={`/product/${id}`} className="group block h-full">
+            <div className="relative h-full flex flex-col w-full overflow-hidden rounded-[2rem] bg-white transition-all duration-500 hover:shadow-[0_20px_40px_rgba(0,0,0,0.08)] hover:-translate-y-2 border border-gray-100">
                 
                 {/* Image Container with Zoom Effect */}
-                <div className="relative aspect-[4/5] overflow-hidden bg-gray-100">
+                <div className="relative aspect-[4/5] w-full overflow-hidden bg-gray-50">
                     <img 
                         className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" 
                         src={images[0]} 
                         alt={title} 
                     />
                     
-                    {/* Overlay Gradient (Optional, adds depth text readability if you overlay text) */}
-                    <div className="absolute inset-0 bg-black/0 transition-colors group-hover:bg-black/5" />
+                    {/* Overlay Gradient */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
-                    {/* Latest Badge - Glassmorphism */}
+                    {/* Latest Badge */}
                     {isLatest && (
-                        <div className="absolute top-3 left-3">
-                            <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white/90 text-black backdrop-blur-md shadow-sm border border-white/20">
+                        <div className="absolute top-4 left-4">
+                            <span className="inline-flex items-center px-3 py-1.5 rounded-full text-[10px] uppercase tracking-wider font-bold bg-white/90 text-black backdrop-blur-md shadow-sm">
                                 <span className="w-1.5 h-1.5 rounded-full bg-green-500 mr-2 animate-pulse"></span>
-                                Latest
+                                New
                             </span>
                         </div>
                     )}
-
-                    {/* Quick Action Button (Appears on Hover) */}
-                    {/* <div className="absolute bottom-4 right-4 translate-y-10 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                        <button className="flex h-10 w-10 items-center justify-center rounded-full bg-black text-white shadow-lg hover:bg-gray-800">
-                            <Plus size={20} />
-                        </button>
-                    </div> */}
                 </div>
 
-                {/* content */}
-                <div className="p-5">
-                    <div className="mb-2">
-                        <h5 className="text-lg font-bold text-gray-900 line-clamp-1 group-hover:text-gray-700 transition-colors">
+                {/* Content */}
+                <div className="flex flex-col flex-1 p-6">
+                    <div className="mb-auto">
+                        <h5 className="text-lg font-extrabold text-gray-900 line-clamp-1 group-hover:text-black transition-colors">
                             {title}
                         </h5>
-                        <p className="text-sm text-gray-500 line-clamp-1 mt-1">
+                        <p className="text-sm text-gray-500 line-clamp-2 mt-2 leading-relaxed font-medium">
                             {description}
                         </p>
                     </div>
 
-                    <div className="flex items-center justify-between mt-4">
-                        <span className="text-xl font-bold text-gray-900">
-                            {rupees} {price.toLocaleString()}
+                    <div className="flex items-end justify-between mt-6">
+                        <span className="text-2xl font-black text-gray-900 tracking-tight">
+                            {rupees}{price.toLocaleString()}
                         </span>
-                      
+                        
+                        {/* Animated Quick Action */}
+                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-50 text-black group-hover:bg-black group-hover:text-white transition-all duration-300 transform group-hover:scale-110">
+                            <svg className="w-5 h-5 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </div>
                     </div>
                 </div>
             </div>

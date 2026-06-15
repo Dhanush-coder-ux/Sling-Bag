@@ -13,19 +13,33 @@ export const LoginContextProvider = (props) => {
     // const  { setCartCount } = useContext(CartContext)
     const navigateTo=useNavigate()
 
-    const login=async()=>{
-        console.log("on login",backend_url);
-        
-        try{
-            const res=await axios.get(`${backend_url}/auth/user`)
-            if (res){
-                window.location.href=res.data.login_url
-            }
-            else return false
+    const sendOtp = async (email) => {
+        try {
+            const res = await axios.post(`${backend_url}/auth/otp/send`, { email });
+            return res.status === 200;
+        } catch (e) {
+            console.error("Error sending OTP: ", e);
+            return false;
         }
-        catch (e){
-            console.error("Error Login : ",e);
-            return false
+    }
+
+    const verifyOtp = async (email, otp) => {
+        try {
+            const res = await axios.post(`${backend_url}/auth/otp/verify`, { email, otp });
+            if (res.status === 200) {
+                const data = res.data;
+                Cookies.set("access_token", data.access_token);
+                Cookies.set('refresh_token', data.refresh_token);
+                Cookies.set('user_name', data.user_name);
+                Cookies.set('user_profile', data.profile_picture);
+                Cookies.set('role', data.role);
+                setIsLoggedIn(true);
+                return true;
+            }
+            return false;
+        } catch (e) {
+            console.error("Error verifying OTP: ", e);
+            return false;
         }
     }
 
@@ -41,6 +55,23 @@ export const LoginContextProvider = (props) => {
         // setCartCount(0)
 
         setIsLoggedIn(false)
+    }
+
+    // Keeping old logic temporarily just in case
+    const login=async()=>{
+        console.log("on login",backend_url);
+        
+        try{
+            const res=await axios.get(`${backend_url}/auth/user`)
+            if (res){
+                window.location.href=res.data.login_url
+            }
+            else return false
+        }
+        catch (e){
+            console.error("Error Login : ",e);
+            return false
+        }
     }
 
     const getLoginCredentials=async({user_token,user_name,user_profile})=>{
@@ -88,7 +119,7 @@ export const LoginContextProvider = (props) => {
         checkIsUserLoggedIn()
     })
 
-    const values={login,logout,getLoginCredentials,checkIsUserLoggedIn,isLoggedIn,setIsLoggedIn}
+    const values={login,logout,getLoginCredentials,checkIsUserLoggedIn,isLoggedIn,setIsLoggedIn, sendOtp, verifyOtp}
 
     return (
         <LoginContext.Provider value={values}>

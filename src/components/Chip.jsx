@@ -2,12 +2,14 @@ import React from 'react'
 
 export const Chip = ({text, className,selectedChip,setChipClicked,toggle}) => {
   return (
-    <div onClick={()=>{setChipClicked(text),toggle(text)}} className={
-          
-           selectedChip==text? `w-fit h-10 bg-black text-white font-bold px-5 py-2 text-center rounded-xl cursor-pointer shadow  ${className}`
-           : `w-fit h-10 bg-[#E5E5E5] text-[#1A1A1A] font-bold px-5 py-2 text-center rounded-xl cursor-pointer shadow  ${className}`
-        
-    }>
+    <div 
+      onClick={()=>{setChipClicked(text); toggle(text);}} 
+      className={`
+        w-fit h-10 px-6 py-2 text-center rounded-full cursor-pointer shadow-sm transition-all duration-300 font-semibold border 
+        ${selectedChip === text ? 'bg-black text-white border-black scale-105 shadow-md' : 'bg-white text-gray-600 border-gray-200 hover:border-gray-300 hover:bg-gray-50'}
+        ${className}
+      `}
+    >
        {text}
     </div>
   )

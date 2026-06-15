@@ -1,10 +1,10 @@
-import NavBar from '../section/NavBar'
 import Hero from '../section/Hero'
+import FeaturedCarousel from '../section/FeaturedCarousel'
 import { useContext, useEffect } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { LoginContext } from '../context/LoginContext'
 import { CartContext } from '../context/CartContext'
-import Footer from './Footer'
+
 import KnowUsPage from './KnowUs'
 
 
@@ -38,13 +38,15 @@ const Home = () => {
 
   return (
     <div className='max-sm:mb-20'>
-        <NavBar/>
+
         {/* Hero Section */}
         <Hero/>
-        {/* <LatestProduct/> */}
-        <KnowUsPage/>
-        <Footer/>
         
+        {/* Featured Products Carousel */}
+        <FeaturedCarousel />
+
+        {/* Know Us Section */}
+        <KnowUsPage/>
 
     </div>
   )

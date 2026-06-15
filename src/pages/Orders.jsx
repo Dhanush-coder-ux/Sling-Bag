@@ -1,41 +1,51 @@
-import NavBar from '../section/NavBar';
 import Title from '../components/Title';
-import { MobileAppBar } from '../section/MobileAppBar';
+
 import React, { useContext, useEffect, useState } from 'react';
 import { isMobile } from 'react-device-detect';
 import { OrderContext } from '../context/OrderContext';
 import { NavLink } from 'react-router-dom';
+import TrackOrderModal from '../components/TrackOrderModal';
 
 const Orders = () => {
   const rupees = "₹";
   const { getOrders, userOrders } = useContext(OrderContext);
   const [loading, setLoading] = useState(true);
+  const [selectedOrder, setSelectedOrder] = useState(null);
+
+  const fetchOrders = async () => {
+    setLoading(true);
+    await getOrders();
+    setLoading(false);
+  };
 
   useEffect(() => {
-    const fetchOrders = async () => {
-      setLoading(true);
-      await getOrders();
-      setLoading(false);
-    };
     fetchOrders();
   }, []);
 
   return (
 <div className="bg-gray-50 min-h-screen max-sm:mb-20 mb-10">
-  {isMobile ? (
-    <MobileAppBar appbarTitle="Orders" withBackArrow={false} />
-  ) : (
-    <NavBar />
-  )}
+
 
   <div className="mt-6 mx-10 max-sm:mx-4 max-sm:mt-16">
-    <Title
-      text1="My"
-      text2="Orders"
-      text1ClassName="font-bold text-3xl"
-      text2ClassName="font-bold text-black"
-      divClassName="mb-8"
-    />
+    <div className="flex justify-between items-center mb-8">
+        <Title
+        text1="My"
+        text2="Orders"
+        text1ClassName="font-bold text-3xl"
+        text2ClassName="font-bold text-black"
+        divClassName="mb-0"
+        />
+        <button 
+            onClick={fetchOrders}
+            disabled={loading}
+            className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 shadow-sm hover:bg-gray-50 text-gray-800 rounded-full text-sm font-medium transition disabled:opacity-50"
+        >
+            <svg className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            Refresh
+        </button>
+    </div>
 
     {loading ? (
       /* Skeleton unchanged */
@@ -118,7 +128,10 @@ const Orders = () => {
                 </p>
               </div>
 
-              <button className="mt-6 bg-black text-white py-2 rounded-xl hover:bg-gray-800 transition">
+              <button 
+                onClick={() => setSelectedOrder(order)}
+                className="mt-6 bg-black text-white py-2 rounded-xl hover:bg-gray-800 transition"
+              >
                 Track Order
               </button>
             </div>
@@ -132,6 +145,8 @@ const Orders = () => {
       </div>
     )}
   </div>
+
+  <TrackOrderModal order={selectedOrder} onClose={() => setSelectedOrder(null)} />
 </div>
 
   );

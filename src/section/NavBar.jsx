@@ -5,16 +5,15 @@ import { CartContext } from "../context/CartContext";
 import { LoginContext } from "../context/LoginContext";
 import Cookies from "js-cookie";
 import Title from "../components/Title";
-
-
+import LoginModal from "../components/LoginModal";
 
 const NavBar = () => {
-  const { isLoggedIn, login, logout } = useContext(LoginContext);
+  const { isLoggedIn, logout } = useContext(LoginContext);
   const { cartCount, setCartCount } = useContext(CartContext);
   const [isImageError, setImageError] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
   
   const [isDropdownOpen, setDropdownOpen] = useState(false);
+  const [isModalOpen, setModalOpen] = useState(false);
   const dropdownRef = useRef(null);
 
   const userProfile = Cookies.get("user_profile");
@@ -26,6 +25,16 @@ const NavBar = () => {
       setCartCount(0);
     }
   }, [isLoggedIn]);
+
+  useEffect(() => {
+    const hasTokens = Cookies.get("access_token") && Cookies.get("refresh_token");
+    if (!hasTokens) {
+      const timer = setTimeout(() => {
+        setModalOpen(true);
+      }, 500);
+      return () => clearTimeout(timer);
+    }
+  }, []);
 
 
   useEffect(() => {
@@ -64,6 +73,7 @@ const NavBar = () => {
   );
 
   return (
+    <>
     <nav className="sticky top-0 z-50 w-full bg-white/80 backdrop-blur-md border-b border-gray-100 shadow-sm transition-all duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
@@ -151,22 +161,18 @@ const NavBar = () => {
                 </div>
               ) : (
                 <Button
-                  text={isLoading ? "..." : "Login"}
-                  onClick={() => { setIsLoading(true); login(); setIsLoading(false); }}
+                  text="Login"
+                  onClick={() => setModalOpen(true)}
                   className="bg-black text-white px-6 py-2 rounded-full text-sm font-medium hover:bg-gray-800 transition-all shadow-md hover:shadow-lg"
                 />
               )}
             </div>
-
-          
-
           </div>
         </div>
       </div>
-
-    
-
     </nav>
+    <LoginModal isOpen={isModalOpen} onClose={() => setModalOpen(false)} />
+    </>
   );
 };
 

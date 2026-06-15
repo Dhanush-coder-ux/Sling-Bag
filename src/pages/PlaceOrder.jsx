@@ -1,6 +1,6 @@
-import { MobileAppBar } from '../section/MobileAppBar';
+
 import React, { useContext, useEffect, useState } from 'react';
-import NavBar from '../section/NavBar';
+
 import { isMobile } from 'react-device-detect';
 import { OrderContext } from '../context/OrderContext';
 
@@ -32,7 +32,7 @@ const PlaceOrder = () => {
 
   return (
     <div>
-      {isMobile ? <MobileAppBar appbarTitle="Orders" withBackArrow={true} /> : <NavBar />}
+
 
       <div className="flex justify-center mt-5 px-4 mb-5 max-sm:mt-20 max-sm:mb-20">
         <div className="bg-white shadow-lg rounded-xl max-w-3xl w-full p-8 sm:p-10 border border-gray-300">

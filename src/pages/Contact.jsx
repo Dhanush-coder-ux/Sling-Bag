@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import NavBar from "../section/NavBar";
-import { MobileAppBar } from "../section/MobileAppBar";
+
+
 import { isMobile } from "react-device-detect";
 
 const Contact = () => {
@@ -19,11 +19,7 @@ const Contact = () => {
 
   return (
     <div className="bg-gray-50 min-h-screen max-sm:mb-20">
-      {isMobile ? (
-        <MobileAppBar appbarTitle="Contact Us" withBackArrow={false} />
-      ) : (
-        <NavBar />
-      )}
+
 
       {/* HERO */}
       <div className="text-center py-16 px-6">
