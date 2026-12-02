@@ -1,55 +1,58 @@
-import Hero from '../section/Hero'
-import FeaturedCarousel from '../section/FeaturedCarousel'
-import { useContext, useEffect } from 'react'
-import { useSearchParams } from 'react-router-dom'
-import { LoginContext } from '../context/LoginContext'
-import { CartContext } from '../context/CartContext'
-
-import KnowUsPage from './KnowUs'
-
+import React, { useContext, useEffect } from 'react';
+import Hero from '../section/Hero';
+import FeaturedCarousel from '../section/FeaturedCarousel';
+import ParallaxShowcase from '../section/ParallaxShowcase';
+import LifestyleParallax from '../section/LifestyleParallax';
+import ComparisonSection from '../section/ComparisonSection';
+import ParallaxReviews from '../section/ParallaxReviews';
+import { useSearchParams } from 'react-router-dom';
+import { LoginContext } from '../context/LoginContext';
+import { CartContext } from '../context/CartContext';
 
 const Home = () => {
-  const [searchParams]=useSearchParams();
-  const {getLoginCredentials,checkIsUserLoggedIn,isLoggedIn} = useContext(LoginContext)
-  const {getUserCartCount}=useContext(CartContext)
+  const [searchParams] = useSearchParams();
+  const { getLoginCredentials, checkIsUserLoggedIn } = useContext(LoginContext);
+  const { getUserCartCount } = useContext(CartContext);
 
+  useEffect(() => {
+    checkIsUserLoggedIn();
 
+    const token = searchParams.get('token');
+    const name = searchParams.get('name');
+    const profile = searchParams.get('profile');
+    const email = searchParams.get('email');
 
-  useEffect(()=>{
-    checkIsUserLoggedIn()
-
-    const token=searchParams.get('token');
-    const name=searchParams.get('name');
-    const profile=searchParams.get('profile')
-
-    console.log("User params : ",name,profile,token)
-
-    if (token && name ){
-      getLoginCredentials({user_token:token,user_name:name,user_profile:profile});
+    if (token && name) {
+      getLoginCredentials({
+        user_token: token,
+        user_name: name,
+        user_profile: profile,
+        user_email: email
+      });
     }
-    else{
-      console.log("Please SignIn again your token is expired");
-    }
-  },[])
-
-  // useEffect(()=>{
-  //   getUserCartCount()
-  // },[isLoggedIn])
+  }, []);
 
   return (
-    <div className='max-sm:mb-20'>
+    <div className='max-sm:mb-20 overflow-hidden'>
+      {/* 1. Multi-Layer Scroll Parallax Hero */}
+      <Hero />
+      
+      {/* 2. Featured Bag Carousel */}
+      <FeaturedCarousel />
 
-        {/* Hero Section */}
-        <Hero/>
-        
-        {/* Featured Products Carousel */}
-        <FeaturedCarousel />
+      {/* 3. 3D Architectural Anatomy Showcase */}
+      <ParallaxShowcase />
 
-        {/* Know Us Section */}
-        <KnowUsPage/>
+      {/* 4. Dynamic Lifestyle In-Motion Parallax */}
+      <LifestyleParallax />
 
+      {/* 5. Engineering Comparison */}
+      <ComparisonSection />
+
+      {/* 6. Parallax Dynamic Reviews Grid */}
+      <ParallaxReviews />
     </div>
-  )
-} 
+  );
+};
 
-export default Home
+export default Home;

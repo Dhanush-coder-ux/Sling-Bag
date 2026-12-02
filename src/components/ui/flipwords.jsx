@@ -1,106 +1,40 @@
-"use client";
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
-import clsx from "clsx";
-
-
 export const FlipWords = ({
-  words,
-  duration = 3000,
-  className
+  words = ["Everyday Carry", "Urban Nomads", "Minimalist Living", "Global Travel"],
+  duration = 2800,
+  className = ""
 }) => {
-  const [currentWord, setCurrentWord] = useState(words[0]);
-  const [isAnimating, setIsAnimating] = useState(false);
-
-  const startAnimation = useCallback(() => {
-    const word = words[words.indexOf(currentWord) + 1] || words[0];
-    setCurrentWord(word);
-    setIsAnimating(true);
-  }, [currentWord, words]);
+  const [index, setIndex] = useState(0);
 
   useEffect(() => {
-    if (!isAnimating)
-      setTimeout(() => {
-        startAnimation();
-      }, duration);
-  }, [isAnimating, duration, startAnimation]);
+    const interval = setInterval(() => {
+      setIndex((prevIndex) => (prevIndex + 1) % words.length);
+    }, duration);
+
+    return () => clearInterval(interval);
+  }, [words, duration]);
+
+  const currentWord = words[index];
 
   return (
-    <AnimatePresence
-      onExitComplete={() => {
-        setIsAnimating(false);
-      }}>
-      <motion.div
-        initial={{
-          opacity: 0,
-          y: 10,
-        }}
-        animate={{
-          opacity: 1,
-          y: 0,
-        }}
-        transition={{
-          type: "spring",
-          stiffness: 150,
-          damping: 15,
-          mass: 0.8,
-        }}
-        exit={{
-          opacity: 0,
-          y: -40,
-          x: 40,
-          filter: "blur(8px)",
-          scale: 2,
-          position: "absolute",
-          transition: {
-            type: "spring",
-            stiffness: 200,
-            damping: 20,
+    <span className="inline-block relative min-w-[260px] sm:min-w-[340px] text-center">
+      <AnimatePresence mode="wait">
+        <motion.span
+          key={currentWord}
+          initial={{ opacity: 0, y: 24, filter: "blur(4px)" }}
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          exit={{ opacity: 0, y: -24, filter: "blur(4px)" }}
+          transition={{
             duration: 0.4,
-          },
-        }}
-              className={clsx(
-          "z-10 inline-block relative text-left px-2",
-          className
-        )}
-
-        key={currentWord}>
-        {/* edit suggested by Sajal: https://x.com/DewanganSajal */}
-        {currentWord.split(" ").map((word, wordIndex) => (
-          <motion.span
-            key={word + wordIndex}
-            initial={{ opacity: 0, y: 10, filter: "blur(8px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            transition={{
-              delay: wordIndex * 0.3,
-              duration: 0.4,
-              type: "spring",
-              stiffness: 120,
-              damping: 12,
-            }}
-            className="inline-block whitespace-nowrap">
-            {word.split("").map((letter, letterIndex) => (
-              <motion.span
-                key={word + letterIndex}
-                initial={{ opacity: 0, y: 10, filter: "blur(8px)" }}
-                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                transition={{
-                  delay: wordIndex * 0.3 + letterIndex * 0.05,
-                  duration: 0.3,
-                  type: "spring",
-                  stiffness: 140,
-                  damping: 14,
-                  ease: [0.25, 0.46, 0.45, 0.94],
-                }}
-                className="inline-block">
-                {letter}
-              </motion.span>
-            ))}
-            <span className="inline-block">&nbsp;</span>
-          </motion.span>
-        ))}
-      </motion.div>
-    </AnimatePresence>
+            ease: [0.23, 1, 0.32, 1]
+          }}
+          className={`inline-block whitespace-nowrap ${className || "bg-gradient-to-r from-gray-950 via-gray-800 to-gray-950 bg-clip-text text-transparent"}`}
+        >
+          {currentWord}
+        </motion.span>
+      </AnimatePresence>
+    </span>
   );
 };
